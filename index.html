@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saw Kwar Nu — Personal Profile</title>
+<meta name="description" content="Saw Kwar Nu — Business Management Scholar, App Developer & Tech Modder, Future Founder. MUAS, Myaungmya, Ayeyarwady, Myanmar.">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* Apply saved theme/language before first paint to avoid flashing */
+(function(){try{
+  var t=localStorage.getItem('skn-theme');
+  if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  document.documentElement.setAttribute('data-theme',t);
+  var l=localStorage.getItem('skn-lang')||'my';
+  document.documentElement.setAttribute('lang',l);
+}catch(e){}})();
+</script>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="scrim" id="scrim" hidden></div>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Saw Kwar Nu — home">
+    <span class="brand-mark">SKN</span>
+    <span class="brand-name">SAW KWAR NU</span>
+  </a>
+  <div class="topbar-actions">
+    <button class="pill-btn" id="langBtn" type="button" aria-label="Switch language / ဘာသာစကား ပြောင်းရန်">
+      <span id="langLabel">EN</span>
+    </button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Day / night mode">
+      <span class="icon-sun" aria-hidden="true">☀</span>
+      <span class="icon-moon" aria-hidden="true">☾</span>
+    </button>
+    <button class="icon-btn" id="snowBtn" type="button" aria-label="Snow on / off" aria-pressed="true">
+      <span aria-hidden="true">❄</span>
+    </button>
+    <button class="burger" id="burgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Main menu">
+  <p class="drawer-title" data-i18n="menuTitle">မီနူး</p>
+  <a href="#home" data-i18n="navHome">ပင်မစာမျက်နှာ</a>
+  <a href="#about" data-i18n="navAbout">ကျွန်တော့်အကြောင်း</a>
+  <a href="#education" data-i18n="navEducation">ပညာရေး</a>
+  <a href="#passions" data-i18n="navPassions">ဝါသနာများ</a>
+  <a href="#journey" data-i18n="navJourney">ခရီးလမ်း</a>
+  <a href="#family" data-i18n="navFamily">မွေးရပ်နှင့် မိသားစု</a>
+  <a href="#faith" data-i18n="navFaith">ယုံကြည်ခြင်းနှင့် ခရစ္စမတ်</a>
+  <a href="#gallery" data-i18n="navGallery">ဓာတ်ပုံများ</a>
+  <a href="#connect" data-i18n="navConnect">ဆက်သွယ်ရန်</a>
+  <p class="drawer-note" data-i18n="drawerNote">Merry Christmas &amp; God Bless You 🎄</p>
+</nav>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <p class="christmas-banner" data-i18n="christmasBanner">🎄 Merry Christmas &amp; God Bless You</p>
+    <div class="hero-grid">
+      <div class="hero-text reveal">
+        <p class="eyebrow" data-i18n="heroEyebrow">ကိုယ်ပိုင် ပရိုဖိုင်</p>
+        <h1>SAW<br>KWAR <span class="accent">NU</span></h1>
+        <p class="hero-sub" data-i18n="heroSub">Business Management ပညာရှင် • App Developer &amp; Tech Modder • အနာဂတ် လုပ်ငန်းရှင်</p>
+        <p class="badge" data-i18n="heroBadge">အသက် ၂၂ နှစ် | မြောင်းမြ &amp; ဝါးခယ်မ၊ ဧရာဝတီ၊ မြန်မာ</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#journey" data-i18n="ctaJourney">ကျွန်တော့်ခရီးလမ်း</a>
+          <a class="btn btn-ghost" href="#connect" data-i18n="ctaConnect">ဆက်သွယ်ရန်</a>
+        </div>
+      </div>
+      <figure class="hero-photo reveal">
+        <!-- Sample portrait: replace assets/profile.jpg with Saw Kwar Nu's real photo -->
+        <img src="assets/profile.jpg" alt="Sample portrait photo — to be replaced with Saw Kwar Nu's real photo" width="900" height="1347" fetchpriority="high">
+        <figcaption data-i18n="samplePhoto">နမူနာဓာတ်ပုံ — နောက်ပိုင်း ကျွန်တော့်ပုံအစစ်နှင့် လဲပါမည်</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT + STATS ===== -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="aboutEyebrow">ကျွန်တော့်အကြောင်း</p>
+      <h2 class="reveal" data-i18n="aboutTitle">စီးပွားရေး၊ နည်းပညာနှင့် ဘောလုံးကို ချစ်သူ</h2>
+      <p class="lead reveal" data-i18n="aboutLead">ကျွန်တော်က Saw Kwar Nu ပါ။ မြောင်းမြရှိ MUAS မှာ Business Management ကို တတိယနှစ်အဖြစ် သင်ယူနေပြီး app တည်ဆောက်ခြင်း၊ IT နှင့် software modding ကို ဝါသနာပါပါတယ်။ ကျွန်တော့်ရည်မှန်းချက်က ကိုယ်ပိုင် ထုတ်ကုန်တစ်ခုနှင့် ကိုယ်ပိုင် လုပ်ငန်း၊ ဒေသတွင်း ကုမ္ပဏီတစ်ခု တည်ထောင်ဖို့ ဖြစ်ပါတယ်။</p>
+      <div class="stats">
+        <div class="stat card reveal"><span class="stat-num"><span data-count="22">0</span></span><span class="stat-label" data-i18n="statAge">အသက်</span></div>
+        <div class="stat card reveal"><span class="stat-num"><span data-count="3">0</span><small data-i18n="statYearSuffix">နှစ်</small></span><span class="stat-label" data-i18n="statYear">ကောလိပ် တတိယနှစ်</span></div>
+        <div class="stat card reveal"><span class="stat-num"><span data-count="3.48" data-decimals="2">0</span>+</span><span class="stat-label">GPA</span></div>
+        <div class="stat card reveal"><span class="stat-num stat-text" data-i18n="statHeritageNum">ကရင် + မြန်မာ</span><span class="stat-label" data-i18n="statHeritage">လူမျိုး</span></div>
+        <div class="stat card reveal"><span class="stat-num stat-text">SDA</span><span class="stat-label" data-i18n="statFaith">ခရစ်ယာန် ယုံကြည်ခြင်း</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section class="section section-alt" id="education">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="eduEyebrow">ပညာရေး</p>
+        <h2 data-i18n="eduTitle">MUAS — မြောင်းမြ</h2>
+        <p data-i18n="eduBody1">Myanmar Union Adventist Seminary (MUAS) မှာ Business Management ကို အထူးပြုသင်ယူနေပြီး လက်ရှိ တတိယနှစ် ဖြစ်ပါတယ်။ GPA 3.48 နှင့်အထက် ရရှိထားပါတယ်။</p>
+        <p data-i18n="eduBody2">စီးပွားရေး အသိပညာနှင့် နည်းပညာ ကျွမ်းကျင်မှုကို ပေါင်းစပ်ပြီး အနာဂတ်မှာ ကိုယ်ပိုင်လုပ်ငန်း တည်ထောင်ဖို့ ပြင်ဆင်နေပါတယ်။</p>
+        <ul class="chips">
+          <li data-i18n="chipMajor">Business Management</li>
+          <li data-i18n="chipYear">တတိယနှစ်</li>
+          <li>GPA 3.48+</li>
+          <li data-i18n="chipPlace">မြောင်းမြ၊ ဧရာဝတီ</li>
+        </ul>
+      </div>
+      <div class="photo-stack reveal">
+        <img src="assets/muas-campus.jpg" alt="MUAS campus, Myaungmya" width="1200" height="675" loading="lazy" decoding="async">
+        <img src="assets/muas-sign.jpg" alt="MUAS sign, Myanmar Union Adventist Seminary" width="1200" height="675" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PASSIONS ===== -->
+  <section class="section" id="passions">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="passEyebrow">ဝါသနာများ</p>
+      <h2 class="reveal" data-i18n="passTitle">ကျွန်တော် ချစ်တဲ့အရာများ</h2>
+      <div class="grid-4">
+        <article class="passion card reveal">
+          <img src="assets/coding.jpg" alt="Software development and coding" width="1200" height="800" loading="lazy" decoding="async">
+          <h3 data-i18n="pass1Title">App Development</h3>
+          <p data-i18n="pass1Body">ကိုယ်ပိုင် app များ ဖန်တီးတည်ဆောက်ရတာကို နှစ်သက်ပါတယ်။</p>
+        </article>
+        <article class="passion card reveal">
+          <img src="assets/modding.jpg" alt="Smartphone hardware and tech modding" width="1024" height="683" loading="lazy" decoding="async">
+          <h3 data-i18n="pass2Title">IT &amp; Software Modding</h3>
+          <p data-i18n="pass2Body">ဖုန်းနှင့် software တွေ ဘယ်လိုအလုပ်လုပ်လဲ လေ့လာပြီး ပြင်ဆင်စမ်းသပ်ရတာကို ဝါသနာပါပါတယ်။</p>
+        </article>
+        <article class="passion card reveal">
+          <img src="assets/football.jpg" alt="Football player in action" width="960" height="540" loading="lazy" decoding="async">
+          <h3 data-i18n="pass3Title">ဘောလုံး</h3>
+          <p data-i18n="pass3Body">ဘောလုံးကစားရတာက ကျွန်တော့်အတွက် ပျော်ရွှင်မှုနှင့် စည်းလုံးမှုပါ။</p>
+        </article>
+        <article class="passion card reveal">
+          <img src="assets/business.jpg" alt="Modern entrepreneurship and business teamwork" width="520" height="320" loading="lazy" decoding="async">
+          <h3 data-i18n="pass4Title">စီးပွားရေး</h3>
+          <p data-i18n="pass4Body">ကိုယ်ပိုင် ထုတ်ကုန်နှင့် ဒေသတွင်း ကုမ္ပဏီတစ်ခု တည်ထောင်ချင်ပါတယ်။</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JOURNEY ===== -->
+  <section class="section section-alt" id="journey">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="journeyEyebrow">ခရီးလမ်း</p>
+      <h2 class="reveal" data-i18n="journeyTitle">ကျွန်တော့်ခရီးလမ်း</h2>
+      <ol class="timeline">
+        <li class="reveal"><span class="dot"></span><div><h3 data-i18n="j1Title">မွေးရပ်မြေ — မြဂိုးကြီးရွာ</h3><p data-i18n="j1Body">ဧရာဝတီတိုင်း၊ ဝါးခယ်မမြို့နယ်၊ မြဂိုးကြီးရွာမှာ မွေးဖွားကြီးပြင်းခဲ့ပါတယ်။</p></div></li>
+        <li class="reveal"><span class="dot"></span><div><h3 data-i18n="j2Title">MUAS — မြောင်းမြ</h3><p data-i18n="j2Body">Business Management ကို သင်ယူပြီး GPA 3.48+ ရရှိထားပါတယ်။</p></div></li>
+        <li class="reveal"><span class="dot"></span><div><h3 data-i18n="j3Title">App နှင့် နည်းပညာ</h3><p data-i18n="j3Body">App development၊ IT နှင့် software modding ကို ကိုယ်တိုင် လေ့လာတည်ဆောက်နေပါတယ်။</p></div></li>
+        <li class="reveal"><span class="dot"></span><div><h3 data-i18n="j4Title">အနာဂတ် လုပ်ငန်းရှင်</h3><p data-i18n="j4Body">ကိုယ်ပိုင် ထုတ်ကုန်တစ်ခုနှင့် ဒေသတွင်း ကုမ္ပဏီတစ်ခု တည်ထောင်ဖို့ ရည်မှန်းထားပါတယ်။</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== ROOTS & FAMILY ===== -->
+  <section class="section" id="family">
+    <div class="wrap split">
+      <figure class="wide-photo reveal">
+        <img src="assets/ayeyarwady.jpg" alt="Ayeyarwady River panorama, Myanmar" width="1200" height="381" loading="lazy" decoding="async">
+        <figcaption data-i18n="ayeyarwadyCaption">ဧရာဝတီမြစ် — ကျွန်တော့်မွေးရပ်မြေ</figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="familyEyebrow">မွေးရပ်နှင့် မိသားစု</p>
+        <h2 data-i18n="familyTitle">ဧရာဝတီက လာသူ</h2>
+        <p data-i18n="familyBody">ကျွန်တော်က ကရင် + မြန်မာ လူမျိုးဖြစ်ပြီး ဧရာဝတီတိုင်း၊ ဝါးခယ်မမြို့နယ်၊ မြဂိုးကြီးရွာမှာ မွေးဖွားပြီး နေထိုင်ပါတယ်။</p>
+        <ul class="family-list">
+          <li><span data-i18n="fatherLabel">ဖခင်</span><strong>U Kyaw Khin</strong></li>
+          <li><span data-i18n="motherLabel">မိခင်</span><strong>Daw Cho Lay</strong></li>
+          <li><span data-i18n="brotherLabel">ညီငယ်</span><strong>Saw Har Nu</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAITH & CHRISTMAS ===== -->
+  <section class="section section-alt" id="faith">
+    <div class="wrap center">
+      <p class="eyebrow reveal" data-i18n="faithEyebrow">ယုံကြည်ခြင်းနှင့် ခရစ္စမတ်</p>
+      <h2 class="reveal" data-i18n="faithTitle">Merry Christmas &amp; God Bless You 🎄</h2>
+      <p class="lead reveal" data-i18n="faithBody">ကျွန်တော်က Seventh-day Adventist (SDA) ခရစ်ယာန်တစ်ဦး ဖြစ်ပါတယ်။ ဤခရစ္စမတ်ရာသီမှာ သင့်နှင့် သင့်မိသားစုအပေါ် ငြိမ်သက်ခြင်းနှင့် ကောင်းချီးများ ကျရောက်ပါစေလို့ ဆုတောင်းပေးပါတယ်။</p>
+      <blockquote class="verse card reveal">
+        <p data-i18n="verseText">“အမြင့်ဆုံးသော အရပ်၌ ဘုရားသခင်သည် ဘုန်းကြီးတော်မူစေသတည်း။ မြေကြီးပေါ်မှာလည်း ငြိမ်သက်ခြင်းရှိပါစေသော။”</p>
+        <cite data-i18n="verseRef">— လုကာ ၂:၁၄</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-i18n="galleryEyebrow">ဓာတ်ပုံများ</p>
+      <h2 class="reveal" data-i18n="galleryTitle">ဓာတ်ပုံမှတ်တမ်း</h2>
+      <div class="gallery">
+        <figure class="reveal"><img src="assets/muas-campus.jpg" alt="MUAS campus" width="1200" height="675" loading="lazy" decoding="async"><figcaption data-i18n="g1">MUAS ကျောင်းဝင်း</figcaption></figure>
+        <figure class="reveal"><img src="assets/ayeyarwady-sunset.jpg" alt="Ayeyarwady River at sunset" width="930" height="700" loading="lazy" decoding="async"><figcaption data-i18n="g2">ဧရာဝတီ နေဝင်ချိန်</figcaption></figure>
+        <figure class="reveal"><img src="assets/football.jpg" alt="Football" width="960" height="540" loading="lazy" decoding="async"><figcaption data-i18n="g3">ဘောလုံး</figcaption></figure>
+        <figure class="reveal"><img src="assets/coding.jpg" alt="Coding" width="1200" height="800" loading="lazy" decoding="async"><figcaption data-i18n="g4">App တည်ဆောက်ခြင်း</figcaption></figure>
+        <figure class="reveal"><img src="assets/muas-sign.jpg" alt="MUAS sign" width="1200" height="675" loading="lazy" decoding="async"><figcaption data-i18n="g5">MUAS ဆိုင်းဘုတ်</figcaption></figure>
+        <figure class="reveal"><img src="assets/ayeyarwady.jpg" alt="Ayeyarwady River" width="1200" height="381" loading="lazy" decoding="async"><figcaption data-i18n="g6">ဧရာဝတီမြစ်</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONNECT ===== -->
+  <section class="section section-alt" id="connect">
+    <div class="wrap center">
+      <p class="eyebrow reveal" data-i18n="connectEyebrow">ဆက်သွယ်ရန်</p>
+      <h2 class="reveal" data-i18n="connectTitle">အတူတူ တည်ဆောက်ကြစို့</h2>
+      <p class="lead reveal" data-i18n="connectBody">App idea၊ စီးပွားရေး အခွင့်အလမ်း ဒါမှမဟုတ် မိတ်ဆွေအဖြစ် ဆက်သွယ်ချင်ရင် GitHub မှာ ကျွန်တော့်ကို တွေ့နိုင်ပါတယ်။</p>
+      <a class="btn btn-primary reveal" href="https://github.com/KwarNu-art" target="_blank" rel="noopener">GitHub — KwarNu-art</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>SAW KWAR NU</strong> · <span data-i18n="footerLine">မြောင်းမြ &amp; ဝါးခယ်မ၊ ဧရာဝတီ၊ မြန်မာ</span></p>
+  <p class="credits" data-i18n="credits">ဓာတ်ပုံများ — MUAS (muas.edu.mm)၊ Pexels နမူနာပုံ၊ Ayeyarwady ပုံများ (Good Tourism Blog / GEO ExPro)၊ Unsplash (Austin Distel) နှင့် အခြားရင်းမြစ်များ။ အသေးစိတ်ကို README.txt မှာ ကြည့်ပါ။</p>
+  <p class="credits">© 2026 Saw Kwar Nu · Merry Christmas &amp; God Bless You 🎄</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
