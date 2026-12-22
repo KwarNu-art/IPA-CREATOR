@@ -172,3 +172,14 @@ footer .credits{color:var(--muted);font-size:13px;max-width:760px;margin:10px au
   .section{padding:62px 0}
   .brand-name{display:none}
 }
+
+/* my love */
+.chips-center{justify-content:center}
+.love-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;max-width:760px;margin:36px auto 0}
+.love-photo{border-radius:24px;overflow:hidden;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow)}
+.love-photo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.love-photo figcaption{padding:12px 16px;font-weight:700}
+.love-heart{font-size:34px;animation:heartbeat 1.6s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.love-heart{animation:none}}
+@media (max-width:560px){.love-grid{gap:10px}.love-heart{font-size:24px}}
